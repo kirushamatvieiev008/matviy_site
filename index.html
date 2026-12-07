@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дракон — Володар вогню</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+    :root { --gold:#f4bd65; --cream:#f5ead7; --muted:#c2b6a8; --dark:#100e13; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--dark); color:var(--cream); font-family:Manrope,Arial,sans-serif; }
+    .hero {
+      min-height:100vh; position:relative; display:flex; align-items:center; overflow:hidden;
+      background:linear-gradient(90deg,rgba(10,9,13,.96) 0%,rgba(10,9,13,.78) 43%,rgba(10,9,13,.12) 100%),
+      linear-gradient(0deg,#100e13 0%,transparent 30%),
+      url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=90') center/cover;
+    }
+    .hero:after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 75% 45%,transparent 0 22%,rgba(10,9,13,.25) 65%); pointer-events:none; }
+    nav { position:absolute; z-index:2; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:28px 8%; }
+    .brand { font:700 19px Cinzel,serif; letter-spacing:3px; color:var(--gold); }
+    nav a { color:#eee0cf; text-decoration:none; margin-left:30px; font-size:13px; letter-spacing:1px; }
+    nav a:hover { color:var(--gold); }
+    .hero-content { position:relative; z-index:1; width:min(620px,84%); margin-left:10%; padding:100px 0 70px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:5px; font-size:11px; font-weight:700; }
+    h1 { font:800 clamp(52px,8vw,104px)/.98 Cinzel,Georgia,serif; margin:22px 0; text-shadow:0 8px 30px #000; }
+    h1 span { color:var(--gold); display:block; }
+    .intro { color:#d3c7b9; line-height:1.9; max-width:470px; font-size:15px; }
+    .btn { display:inline-block; margin-top:28px; padding:15px 25px; background:var(--gold); color:#1a1210; font-weight:800; text-decoration:none; letter-spacing:1px; font-size:12px; border:0; cursor:pointer; transition:.2s; }
+    .btn:hover { transform:translateY(-3px); background:#ffd38e; }
+    section { padding:100px 9%; }
+    .section-title { font:700 clamp(30px,4vw,48px) Cinzel,serif; margin:0 0 18px; }
+    .section-lead { color:var(--muted); line-height:1.8; max-width:650px; margin-bottom:42px; }
+    .about { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; background:#17141b; }
+    .dragon-art { min-height:390px; background:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85') center/cover; border:1px solid #59402b; box-shadow:18px 18px 0 #2a1d1b; }
+    .facts { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:30px; }
+    .fact { border-left:2px solid var(--gold); padding:10px 15px; background:#211c23; }
+    .fact strong { display:block; color:var(--gold); font:600 21px Cinzel,serif; margin-bottom:5px; }
+    .fact small { color:var(--muted); }
+    .powers { background:#100e13; text-align:center; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; text-align:left; }
+    .card { padding:30px 26px; background:#1b171f; border:1px solid #342832; transition:.25s; }
+    .card:hover { transform:translateY(-7px); border-color:var(--gold); }
+    .symbol { font-size:32px; margin-bottom:18px; }
+    .card h3 { font:600 20px Cinzel,serif; color:var(--gold); }
+    .card p { color:var(--muted); font-size:14px; line-height:1.8; }
+    .quote { text-align:center; background:linear-gradient(rgba(12,9,12,.82),rgba(12,9,12,.9)),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    blockquote { max-width:800px; margin:25px auto; font:600 clamp(22px,3vw,36px)/1.5 Cinzel,serif; }
+    .quote p { color:var(--gold); letter-spacing:3px; font-size:11px; text-transform:uppercase; }
+    footer { padding:30px 9%; color:#817783; display:flex; justify-content:space-between; font-size:12px; border-top:1px solid #2b242d; }
+    @media(max-width:750px) {
+      nav { padding:22px 6%; } nav a { margin-left:12px; font-size:11px; }
+      .hero { background-position:60% center; } .hero-content { margin-left:7%; }
+      .about { grid-template-columns:1fr; gap:35px; } .dragon-art { min-height:260px; }
+      .cards { grid-template-columns:1fr; } section { padding:75px 7%; }
+      footer { gap:12px; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav>
+      <div class="brand">DRACONIS</div>
+      <div><a href="#about">ЛЕГЕНДА</a><a href="#powers">ЗДІБНОСТІ</a></div>
+    </nav>
+    <div class="hero-content">
+      <div class="eyebrow">Таємниці стародавнього світу</div>
+      <h1>Володар <span>вогню</span></h1>
+      <p class="intro">За високими горами, де хмари торкаються вершин, живе величний дракон. Його крила затуляють сонце, а подих може розтопити навіть найміцніший лід.</p>
+      <a class="btn" href="#about">ВІДКРИТИ ЛЕГЕНДУ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="about" id="about">
+      <div>
+        <div class="eyebrow">Істота з легенд</div>
+        <h2 class="section-title">Хто такий дракон?</h2>
+        <p class="section-lead">Дракон — міфічна істота, яку описують у легендах різних народів. Зазвичай він має величезне тіло, луску, потужні крила та довгий хвіст. У казках дракони охороняють скарби, живуть у печерах і володіють магією.</p>
+        <div class="facts">
+          <div class="fact"><strong>Вік</strong><small>Сотні або тисячі років</small></div>
+          <div class="fact"><strong>Дім</strong><small>Гори та стародавні печери</small></div>
+          <div class="fact"><strong>Стихія</strong><small>Вогонь і повітря</small></div>
+          <div class="fact"><strong>Характер</strong><small>Мудрий та незалежний</small></div>
+        </div>
+      </div>
+      <div class="dragon-art" role="img" aria-label="Похмурий фантастичний гірський пейзаж"></div>
+    </section>
+
+    <section class="powers" id="powers">
+      <div class="eyebrow">Сила легенди</div>
+      <h2 class="section-title">Неймовірні здібності</h2>
+      <p class="section-lead" style="margin-left:auto;margin-right:auto">Дракони — не просто велетенські створіння. У легендах їм приписують дивовижні сили.</p>
+      <div class="cards">
+        <article class="card"><div class="symbol">🔥</div><h3>Вогняний подих</h3><p>Дракон здатний видихати полум'я, яке освітлює темряву та плавить каміння.</p></article>
+        <article class="card"><div class="symbol">🪽</div><h3>Політ у небі</h3><p>Сильні крила дозволяють йому здійматися над хмарами та долати величезні відстані.</p></article>
+        <article class="card"><div class="symbol">🐉</div><h3>Стародавня мудрість</h3><p>Кажуть, дракони пам'ятають історії цілих королівств і знають таємниці магії.</p></article>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="eyebrow">Слова старої легенди</div>
+      <blockquote>«Не кожен, хто має крила, народжений для польоту. І не кожен, хто має вогонь, прагне спалити світ».</blockquote>
+      <p>Хроніки Драконячих гір</p>
+    </section>
+  </main>
+  <footer><span>© 2026 DRACONIS — Світ драконів</span><span>Створено для шукачів пригод</span></footer>
+</body>
+</html>
